@@ -4,8 +4,8 @@
 
 @section('content')
     <x-page-header title="Laporan Penjualan" subtitle="Rekap transaksi penjualan per periode.">
-        <a href="{{ route('reports.sales.export') }}" class="btn-secondary">Export CSV</a>
-        <a href="{{ route('reports.sales.print') }}" target="_blank" class="btn-primary">Cetak PDF</a>
+        <a href="{{ route('reports.sales.export', request()->only(['from', 'to', 'status'])) }}" class="btn-secondary">Export CSV</a>
+        <a href="{{ route('reports.sales.print', request()->only(['from', 'to', 'status'])) }}" target="_blank" class="btn-primary">Cetak PDF</a>
     </x-page-header>
 
     <form method="GET" action="{{ route('reports.sales') }}" class="card mb-4 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">

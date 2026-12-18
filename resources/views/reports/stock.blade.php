@@ -4,8 +4,8 @@
 
 @section('content')
     <x-page-header title="Laporan Stok" subtitle="Kondisi stok, nilai persediaan, dan peringatan kedaluwarsa.">
-        <a href="{{ route('reports.stock.export') }}" class="btn-secondary">Export CSV</a>
-        <a href="{{ route('reports.stock.print') }}" target="_blank" class="btn-primary">Cetak PDF</a>
+        <a href="{{ route('reports.stock.export', request()->only(['category_id', 'status', 'sort'])) }}" class="btn-secondary">Export CSV</a>
+        <a href="{{ route('reports.stock.print', request()->only(['category_id', 'status', 'sort'])) }}" target="_blank" class="btn-primary">Cetak PDF</a>
     </x-page-header>
 
     <form method="GET" action="{{ route('reports.stock') }}" class="card mb-4 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
