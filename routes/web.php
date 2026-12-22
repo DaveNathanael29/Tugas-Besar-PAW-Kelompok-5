@@ -29,6 +29,7 @@ use Illuminate\Support\Facades\Route;
 // Publik
 // ---------------------------------------------------------------------------
 Route::get('/', [PublicCatalogController::class, 'index'])->name('home');
+Route::get('/katalog/{medicine}', [PublicCatalogController::class, 'show'])->name('catalog.show');
 
 // ---------------------------------------------------------------------------
 // Tamu (belum login)
