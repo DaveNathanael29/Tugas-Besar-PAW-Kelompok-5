@@ -32,4 +32,14 @@ class PublicCatalogController extends Controller
 
         return view('catalog.index', compact('medicines', 'categories'));
     }
+
+    public function show(Medicine $medicine): View
+    {
+        $medicine = Medicine::query()
+            ->with('category')
+            ->publicCatalog()
+            ->findOrFail($medicine->getKey());
+
+        return view('catalog.show', compact('medicine'));
+    }
 }

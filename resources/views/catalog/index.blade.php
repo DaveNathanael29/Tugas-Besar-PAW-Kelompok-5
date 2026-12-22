@@ -51,13 +51,17 @@
 
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @forelse ($medicines as $medicine)
-                <article class="card flex flex-col p-5">
+                <article class="card flex flex-col p-5 transition hover:border-emerald-200 hover:shadow-md">
                     <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">
                                 {{ $medicine->category?->nama_kategori ?? 'Tanpa kategori' }}
                             </p>
-                            <h2 class="mt-1 text-base font-bold leading-snug text-slate-900">{{ $medicine->nama_obat }}</h2>
+                            <h2 class="mt-1 text-base font-bold leading-snug text-slate-900">
+                                <a href="{{ route('catalog.show', $medicine) }}" class="transition hover:text-emerald-700">
+                                    {{ $medicine->nama_obat }}
+                                </a>
+                            </h2>
                         </div>
                         <x-badge :tone="$medicine->jenis_obat === \App\Models\Medicine::JENIS_BEBAS ? 'emerald' : 'sky'">
                             {{ $medicine->jenis_obat === \App\Models\Medicine::JENIS_BEBAS ? 'Bebas' : 'Bebas Terbatas' }}
@@ -73,13 +77,21 @@
                         <p class="mt-2 line-clamp-2 text-sm text-slate-500">{{ $medicine->deskripsi }}</p>
                     @endif
 
-                    <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
-                        <span class="text-slate-500">ED {{ $medicine->tanggal_kedaluwarsa?->format('m/Y') }}</span>
-                        @if ($medicine->stok > 0)
-                            <span class="font-semibold text-emerald-700">Tersedia ({{ $medicine->stok }})</span>
-                        @else
-                            <span class="font-semibold text-rose-600">Stok habis</span>
-                        @endif
+                    <div class="mt-auto pt-4">
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                            <span class="text-slate-500">ED {{ $medicine->tanggal_kedaluwarsa?->format('m/Y') }}</span>
+                            @if ($medicine->stok <= 0)
+                                <span class="font-semibold text-rose-600">Habis</span>
+                            @elseif ($medicine->isLowStock())
+                                <span class="font-semibold text-amber-600">Menipis ({{ $medicine->stok }})</span>
+                            @else
+                                <span class="font-semibold text-emerald-700">Tersedia ({{ $medicine->stok }})</span>
+                            @endif
+                        </div>
+
+                        <a href="{{ route('catalog.show', $medicine) }}" class="btn-secondary btn-sm mt-3 w-full">
+                            Lihat Detail
+                        </a>
                     </div>
                 </article>
             @empty
