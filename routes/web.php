@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MedicineController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SaleController;
@@ -44,6 +45,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // -- Profil & ganti password: Pemilik & Staf ---------------------------
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     // -- Data master khusus Pemilik ----------------------------------------
     Route::middleware('role:pemilik')->group(function () {
