@@ -14,14 +14,16 @@
                 Lihat Katalog
             </a>
 
-            <div class="hidden text-right sm:block">
-                <p class="max-w-[180px] truncate text-xs font-semibold text-slate-900">{{ auth()->user()?->name }}</p>
-                <p class="text-[11px] text-slate-500">{{ ucfirst(auth()->user()?->role ?? '-') }}</p>
-            </div>
+            <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 rounded-xl px-2 py-1 transition hover:bg-slate-100" title="Profil Saya">
+                <div class="hidden text-right sm:block">
+                    <p class="max-w-[180px] truncate text-xs font-semibold text-slate-900">{{ auth()->user()?->name }}</p>
+                    <p class="text-[11px] text-slate-500">{{ ucfirst(auth()->user()?->role ?? '-') }}</p>
+                </div>
 
-            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
-                {{ strtoupper(substr(auth()->user()?->name ?? 'U', 0, 1)) }}
-            </span>
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                    {{ strtoupper(substr(auth()->user()?->name ?? 'U', 0, 1)) }}
+                </span>
+            </a>
         </div>
     </div>
 </header>
